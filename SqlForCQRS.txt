@@ -1,0 +1,20 @@
+SELECT
+  b.id               AS building_id,
+  b.name             AS building_name,
+  b.city             AS building_city,
+  tp.id              AS partner_id,
+  tp.name            AS partner_name,
+  s.id               AS screen_id,
+  s.screen_type      AS screen_type,
+  sh.id              AS show_id,
+  sh.movie           AS movie,
+  sh.show_start      AS show_start,
+  sh.price           AS price
+FROM buildings b
+LEFT JOIN theater_partners tp
+  ON b.theater_partner_id = tp.id
+LEFT JOIN screens s
+  ON s.building_id = b.id
+LEFT JOIN shows sh
+  ON sh.screen_id = s.id
+ORDER BY sh.show_start AND sh.id=:show_id;

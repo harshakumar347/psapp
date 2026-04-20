@@ -1,0 +1,1 @@
+we can use the CQRS query every time a show is created and send this dto as json to elestic search for fast query
